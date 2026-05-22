@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lunari Studio</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f4f6f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .auth-container {
+            background: white;
+            padding: 35px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 360px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        .toggle-text {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 0.85rem;
+            color: #555;
+        }
+        .toggle-text span {
+            color: #3498db;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="auth-container">
+        <!-- Registration Form (Shown first to create account) -->
+        <div id="registerForm">
+            <h2>Create Account</h2>
+            <p style="font-size: 0.85rem; color: #666; margin-bottom: 20px;">
+                Enter your Gmail address and choose a unique password for this login.
+            </p>
+            <form action="/api/register" method="POST">
+                <div class="form-group">
+                    <label for="reg-email">Gmail Address</label>
+                    <input type="email" id="reg-email" name="email" required placeholder="example@gmail.com">
+                </div>
+                <div class="form-group">
+                    <label for="reg-password">Create Password</label>
+                    <input type="password" id="reg-password" name="password" required placeholder="••••••••">
+                </div>
+                <button type="submit">Register & Access</button>
+            </form>
+            <p class="toggle-text">Already have an account? <span onclick="switchForm('login')">Log In</span></p>
+        </div>
+
+        <!-- Login Form (Hidden by default) -->
+        <div id="loginForm" style="display: none;">
+            <h2>Lunari Sign In</h2>
+            <form action="/api/login" method="POST">
+                <div class="form-group">
+                    <label for="login-email">Gmail Address</label>
+                    <input type="email" id="login-email" name="email" required placeholder="example@gmail.com">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" name="password" required placeholder="••••••••">
+                </div>
+                <button type="submit">Sign In</button>
+            </form>
+            <p class="toggle-text">Need an account? <span onclick="switchForm('register')">Register</span></p>
+        </div>
+    </div>
+
+    <script>
+        function switchForm(type) {
+            if (type === 'login') {
+                document.getElementById('registerForm').style.display = 'none';
+                document.getElementById('loginForm').style.display = 'block';
+            } else {
+                document.getElementById('registerForm').style.display = 'block';
+                document.getElementById('loginForm').style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
